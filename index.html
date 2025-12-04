@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Sakshsky LLC - Premium AI model development and machine learning solutions">
+    <meta name="keywords" content="AI development, machine learning, artificial intelligence">
+    <meta name="author" content="Sakshsky LLC">
+    <title>Sakshsky LLC | Premium AI Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED', // Premium Purple
+                        secondary: '#5B21B6', // Deep Purple
+                        accent: '#A78BFA', // Light Purple
+                        'accent-light': '#C4B5FD', // Soft Purple
+                        'bg-primary': '#0F0F1B', // Dark Navy
+                        'bg-secondary': '#1A1A2E', // Dark Blue
+                        'text-primary': '#F8FAFC', // Pure White
+                        'text-secondary': '#CBD5E1', // Light Gray
+                        'gradient-start': '#7C3AED', // Premium Purple
+                        'gradient-end': '#A78BFA', // Light Purple
+                        'glass': 'rgba(255, 255, 255, 0.05)',
+                    },
+                    fontFamily: {
+                        'display': ['Space Grotesk', 'sans-serif'],
+                        'body': ['Outfit', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(124, 58, 237, 0.3)' },
+                            '100%': { boxShadow: '0 0 30px rgba(124, 58, 237, 0.6)' }
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow-x: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth;
+        }
+        .app-container {
+            max-width: 430px;
+            margin: 0 auto;
+            background: #0F0F1B;
+            min-height: 100vh;
+            position: relative;
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.2);
+        }
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        .card {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(26, 26, 46, 0.4) 100%);
+            border-radius: 2rem;
+            padding: 3rem 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #A78BFA, transparent);
+        }
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem 2.5rem;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            touch-action: manipulation;
+            font-family: 'Space Grotesk', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .btn:hover::before {
+            left: 100%;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+        }
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+        .btn-outline {
+            border: 2px solid #A78BFA;
+            color: #A78BFA;
+            background: rgba(167, 139, 250, 0.05);
+        }
+        .btn-outline:active {
+            background: rgba(167, 139, 250, 0.15);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 50%, #A78BFA 100%);
+        }
+        .tech-icon {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            color: #C4B5FD;
+            filter: drop-shadow(0 5px 15px rgba(124, 58, 237, 0.3));
+        }
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            max-width: 430px;
+            margin: 0 auto;
+            z-index: 1000;
+            background: rgba(15, 15, 27, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .nav-content {
+            padding: 1.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links {
+            display: none;
+        }
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            color: #CBD5E1;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .mobile-menu-btn:active {
+            color: #C4B5FD;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 430px;
+            margin: 0 auto;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-around;
+            padding: 1.25rem 0;
+            z-index: 1000;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94A3B8;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            touch-action: manipulation;
+            font-family: 'Space Grotesk', sans-serif;
+            position: relative;
+        }
+        .nav-item.active {
+            color: #C4B5FD;
+            transform: translateY(-5px);
+        }
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #C4B5FD;
+            box-shadow: 0 0 10px #C4B5FD;
+        }
+        .nav-item:active {
+            transform: scale(0.9);
+        }
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            max-width: 430px;
+            margin: 0 auto;
+            background: rgba(15, 15, 27, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            padding: 4rem 2.5rem;
+        }
+        .mobile-menu.active {
+            display: flex;
+        }
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+        .mobile-menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+        .mobile-menu-link {
+            color: #CBD5E1;
+            font-size: 1.75rem;
+            font-weight: 600;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            font-family: 'Space Grotesk', sans-serif;
+            position: relative;
+        }
+        .mobile-menu-link.active {
+            color: #C4B5FD;
+            transform: translateX(10px);
+        }
+        .mobile-menu-link.active::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #C4B5FD;
+            box-shadow: 0 0 10px #C4B5FD;
+        }
+        .mobile-menu-link:active {
+            color: #C4B5FD;
+        }
+        .mobile-menu-close {
+            background: none;
+            border: none;
+            color: #CBD5E1;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .mobile-menu-close:active {
+            color: #C4B5FD;
+        }
+        .footer {
+            background: rgba(15, 15, 27, 0.9);
+            padding: 4rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .footer-social {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .social-icon {
+            color: #CBD5E1;
+            font-size: 2.8rem;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            height: 75px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(26, 26, 46, 0.4) 100%);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(167, 139, 250, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .social-icon:hover::before, .social-icon:active::before {
+            opacity: 1;
+        }
+        .social-icon.linkedin:hover, .social-icon.linkedin:active {
+            color: #0077B5;
+            box-shadow: 0 0 25px rgba(0, 119, 181, 0.4);
+        }
+        .social-icon.twitter:hover, .social-icon.twitter:active {
+            color: #1DA1F2;
+            box-shadow: 0 0 25px rgba(29, 161, 242, 0.4);
+        }
+        .social-icon.github:hover, .social-icon.github:active {
+            color: #6e5494;
+            box-shadow: 0 0 25px rgba(110, 84, 148, 0.4);
+        }
+        .social-icon.instagram:hover, .social-icon.instagram:active {
+            color: #E4405F;
+            box-shadow: 0 0 25px rgba(228, 64, 95, 0.4);
+        }
+        .social-icon.youtube:hover, .social-icon.youtube:active {
+            color: #FF0000;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+        }
+        .social-icon.dribbble:hover, .social-icon.dribbble:active {
+            color: #EA4C89;
+            box-shadow: 0 0 25px rgba(234, 76, 137, 0.4);
+        }
+        .footer-copyright {
+            color: #94A3B8;
+            font-size: 1rem;
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+        }
+        .social-connect {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(196, 181, 253, 0.1);
+            animation: float 6s ease-in-out infinite;
+            filter: blur(1px);
+        }
+        .shape:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        .shape:nth-child(2) {
+            width: 180px;
+            height: 180px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        .pulse-icon {
+            animation: pulse-slow 3s infinite, glow 2s ease-in-out infinite alternate;
+        }
+        .premium-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #C4B5FD 0%, #A78BFA 50%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .section-indicator {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .indicator-dot.active {
+            background: #C4B5FD;
+            box-shadow: 0 0 15px #C4B5FD;
+            transform: scale(1.3);
+        }
+        .indicator-dot::after {
+            content: attr(data-section);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(15, 15, 27, 0.9);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .indicator-dot:hover::after {
+            opacity: 1;
+        }
+        .social-badge {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #7C3AED;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: white;
+            box-shadow: 0 2px 10px rgba(124, 58, 237, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-black">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="flex items-center">
+                <i class="fas fa-brain text-accent text-2xl mr-3"></i>
+                <span class="text-white font-bold text-xl premium-text">Sakshsky LLC</span>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Section Indicator -->
+    <div class="section-indicator">
+        <div class="indicator-dot active" data-section="Home" data-target="home"></div>
+        <div class="indicator-dot" data-section="Services" data-target="services"></div>
+        <div class="indicator-dot" data-section="Expertise" data-target="expertise"></div>
+        <div class="indicator-dot" data-section="Process" data-target="process"></div>
+        <div class="indicator-dot" data-section="About" data-target="about"></div>
+        <div class="indicator-dot" data-section="Connect" data-target="connect"></div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="flex items-center">
+                <i class="fas fa-brain text-accent text-2xl mr-3"></i>
+                <span class="text-white font-bold text-xl premium-text">Sakshsky LLC</span>
+            </div>
+            <button class="mobile-menu-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-links">
+            <a href="#home" class="mobile-menu-link active">Home</a>
+            <a href="#services" class="mobile-menu-link">Services</a>
+            <a href="#expertise" class="mobile-menu-link">Expertise</a>
+            <a href="#process" class="mobile-menu-link">Process</a>
+            <a href="#about" class="mobile-menu-link">About</a>
+            <a href="#connect" class="mobile-menu-link">Connect</a>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Hero Section -->
+        <section id="home" class="section gradient-bg relative overflow-hidden">
+            <div id="particles-js"></div>
+            <div class="floating-shapes">
+                <div class="shape"></div>
+                <div class="shape"></div>
+                <div class="shape"></div>
+            </div>
+            <div class="hero-content text-center relative z-10">
+                <div class="flex justify-center mb-10">
+                    <i class="fas fa-brain text-white text-6xl pulse-icon"></i>
+                </div>
+                <h1 class="text-5xl font-bold text-white mb-8 premium-text">
+                    <span class="gradient-text">Sakshsky LLC</span><br>
+                    AI Excellence
+                </h1>
+                <p class="text-text-secondary mb-10 text-xl font-light">
+                    Premium AI solutions for visionary businesses
+                </p>
+                <a href="#services" class="btn btn-primary text-lg premium-text">
+                    Discover More <i class="fas fa-arrow-right ml-4"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section bg-bg-primary">
+            <h2 class="text-4xl font-bold text-white mb-12 text-center premium-text">Our Services</h2>
+            <div class="space-y-8">
+                <div class="card">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-robot text-accent-light text-4xl mr-5"></i>
+                        <h3 class="text-2xl font-bold text-white premium-text">AI Development</h3>
+                    </div>
+                    <p class="text-text-secondary text-lg font-light">
+                        Custom AI models engineered for your unique challenges
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-chart-line text-accent-light text-4xl mr-5"></i>
+                        <h3 class="text-2xl font-bold text-white premium-text">ML Solutions</h3>
+                    </div>
+                    <p class="text-text-secondary text-lg font-light">
+                        Advanced machine learning implementations
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-language text-accent-light text-4xl mr-5"></i>
+                        <h3 class="text-2xl font-bold text-white premium-text">NLP Systems</h3>
+                    </div>
+                    <p class="text-text-secondary text-lg font-light">
+                        Natural language processing solutions
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expertise Section -->
+        <section id="expertise" class="section bg-bg-secondary">
+            <h2 class="text-4xl font-bold text-white mb-12 text-center premium-text">Our Expertise</h2>
+            <div class="space-y-8">
+                <div class="card">
+                    <h3 class="text-2xl font-bold text-white mb-8 text-center premium-text">Technologies</h3>
+                    <div class="grid grid-cols-3 gap-5">
+                        <div class="flex flex-col items-center p-5 bg-bg-primary rounded-2xl glass-effect">
+                            <i class="fab fa-python text-3xl text-accent-light mb-3"></i>
+                            <span class="text-text-secondary text-sm premium-text">Python</span>
+                        </div>
+                        <div class="flex flex-col items-center p-5 bg-bg-primary rounded-2xl glass-effect">
+                            <i class="fas fa-brain text-3xl text-accent-light mb-3"></i>
+                            <span class="text-text-secondary text-sm premium-text">TensorFlow</span>
+                        </div>
+                        <div class="flex flex-col items-center p-5 bg-bg-primary rounded-2xl glass-effect">
+                            <i class="fas fa-fire text-3xl text-accent-light mb-3"></i>
+                            <span class="text-text-secondary text-sm premium-text">PyTorch</span>
+                        </div>
+                        <div class="flex flex-col items-center p-5 bg-bg-primary rounded-2xl glass-effect">
+                            <i class="fas fa-chart-bar text-3xl text-accent-light mb-3"></i>
+                            <span class="text-text-secondary text-sm premium-text">Scikit-learn</span>
+                        </div>
+                        <div class="flex flex-col items-center p-5 bg-bg-primary rounded-2xl glass-effect">
+                            <i class="fas fa-database text-3xl text-accent-light mb-3"></i>
+                            <span class="text-text-secondary text-sm premium-text">SQL/NoSQL</span>
+                        </div>
+                        <div class="flex flex-col items-center p-5 bg-bg-primary rounded-2xl glass-effect">
+                            <i class="fab fa-aws text-3xl text-accent-light mb-3"></i>
+                            <span class="text-text-secondary text-sm premium-text">AWS/GCP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="section bg-bg-primary">
+            <h2 class="text-4xl font-bold text-white mb-12 text-center premium-text">Our Process</h2>
+            <div class="space-y-8">
+                <div class="card text-center">
+                    <div class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white font-bold text-2xl premium-text">1</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4 premium-text">Discovery</h3>
+                    <p class="text-text-secondary text-lg font-light">
+                        Deep understanding of your vision
+                    </p>
+                </div>
+                <div class="card text-center">
+                    <div class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white font-bold text-2xl premium-text">2</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4 premium-text">Development</h3>
+                    <p class="text-text-secondary text-lg font-light">
+                        Crafting intelligent solutions
+                    </p>
+                </div>
+                <div class="card text-center">
+                    <div class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white font-bold text-2xl premium-text">3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4 premium-text">Deployment</h3>
+                    <p class="text-text-secondary text-lg font-light">
+                        Seamless implementation
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section bg-bg-secondary">
+            <h2 class="text-4xl font-bold text-white mb-12 text-center premium-text">About Us</h2>
+            <div class="card">
+                <p class="text-text-secondary text-xl mb-8 text-center font-light">
+                    We create intelligent solutions that transform visionary businesses
+                </p>
+                <div class="space-y-8">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-white mb-4 premium-text">Our Mission</h3>
+                        <p class="text-text-secondary text-lg font-light">
+                            Empowering innovation through premium AI
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-white mb-4 premium-text">Our Vision</h3>
+                        <p class="text-text-secondary text-lg font-light">
+                            Shaping the future with intelligence
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Connect Section -->
+        <section id="connect" class="section gradient-bg">
+            <h2 class="text-4xl font-bold text-white mb-12 text-center premium-text">Connect With Us</h2>
+            <div class="social-connect">
+                <p class="text-text-primary text-xl mb-10 font-light">
+                    Follow us for premium insights
+                </p>
+                <div class="footer-social justify-center">
+                    <a href="#" class="social-icon linkedin">
+                        <i class="fab fa-linkedin-in"></i>
+                        <div class="social-badge">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </a>
+                    <a href="#" class="social-icon twitter">
+                        <i class="fab fa-twitter"></i>
+                        <div class="social-badge">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </a>
+                    <a href="#" class="social-icon github">
+                        <i class="fab fa-github"></i>
+                        <div class="social-badge">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </a>
+                    <a href="#" class="social-icon instagram">
+                        <i class="fab fa-instagram"></i>
+                        <div class="social-badge">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="footer-social justify-center mt-4">
+                    <a href="#" class="social-icon youtube">
+                        <i class="fab fa-youtube"></i>
+                        <div class="social-badge">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </a>
+                    <a href="#" class="social-icon dribbble">
+                        <i class="fab fa-dribbble"></i>
+                        <div class="social-badge">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-brain text-accent text-3xl"></i>
+                    <span class="text-white font-bold text-2xl premium-text">Sakshsky LLC</span>
+                </div>
+                <div class="footer-copyright">
+                    &copy; 2023 Sakshsky LLC. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#home" class="nav-item active">
+                <i class="fas fa-home text-2xl mb-2"></i>
+                <span>Home</span>
+            </a>
+            <a href="#services" class="nav-item">
+                <i class="fas fa-cogs text-2xl mb-2"></i>
+                <span>Services</span>
+            </a>
+            <a href="#expertise" class="nav-item">
+                <i class="fas fa-brain text-2xl mb-2"></i>
+                <span>Expertise</span>
+            </a>
+            <a href="#connect" class="nav-item">
+                <i class="fas fa-share-alt text-2xl mb-2"></i>
+                <span>Connect</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        // Initialize Particles.js with premium settings
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 60, density: { enable: true, value_area: 1000 } },
+                color: { value: '#C4B5FD' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.6, random: true },
+                size: { value: 5, random: true },
+                line_linked: { 
+                    enable: true, 
+                    distance: 180, 
+                    color: '#A78BFA', 
+                    opacity: 0.4, 
+                    width: 1.5 
+                },
+                move: { 
+                    enable: true, 
+                    speed: 2.5, 
+                    direction: 'none', 
+                    random: true, 
+                    out_mode: 'out',
+                    attract: { enable: true, rotateX: 600, rotateY: 1200 }
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { 
+                    onhover: { enable: true, mode: 'repulse' }, 
+                    onclick: { enable: true, mode: 'push' } 
+                },
+                modes: { 
+                    repulse: { distance: 120, duration: 0.6 }, 
+                    push: { particles_nb: 6 } 
+                }
+            },
+            retina_detect: true
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileMenuClose = document.querySelector('.mobile-menu-close');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Section indicator functionality
+        const indicatorDots = document.querySelectorAll('.indicator-dot');
+        const sections = document.querySelectorAll('.section');
+
+        function setActiveIndicator() {
+            let currentSection = '';
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                    currentSection = section.id;
+                }
+            });
+
+            // Update indicator dots
+            indicatorDots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.getAttribute('data-target') === currentSection) {
+                    dot.classList.add('active');
+                }
+            });
+
+            // Update bottom nav
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${currentSection}`) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Update mobile menu
+            mobileMenuLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Click functionality for indicator dots
+        indicatorDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const targetId = dot.getAttribute('data-target');
+                const targetSection = document.getElementById(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Bottom Navigation Active State
+        const navItems = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', setActiveIndicator);
+        window.addEventListener('load', setActiveIndicator);
+
+        // Smooth Scroll for Nav Links
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = item.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero section animation
+        gsap.from('.hero-content h1', {
+            opacity: 0,
+            y: 80,
+            duration: 1.2,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.hero-content p', {
+            opacity: 0,
+            y: 50,
+            duration: 1.2,
+            delay: 0.4,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.hero-content .btn', {
+            opacity: 0,
+            y: 50,
+            duration: 1.2,
+            delay: 0.8,
+            ease: 'power3.out'
+        });
+
+        // Card animations with stagger
+        gsap.utils.toArray('.card').forEach((card, i) => {
+            gsap.from(card, {
+                opacity: 0,
+                y: 60,
+                duration: 1,
+                delay: i * 0.2,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reset'
+                }
+            });
+        });
+
+        // Floating shapes animation
+        gsap.to('.shape', {
+            y: 'random(-25, 25)',
+            x: 'random(-15, 15)',
+            rotation: 'random(-8, 8)',
+            duration: 'random(4, 6)',
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+        });
+
+        // Text animation for headings
+        gsap.utils.toArray('h2').forEach(heading => {
+            gsap.from(heading, {
+                opacity: 0,
+                y: 40,
+                duration: 1,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: heading,
+                    start: 'top 90%',
+                    toggleActions: 'play none none reset'
+                }
+            });
+        });
+
+        // Social icon animations
+        gsap.utils.toArray('.social-icon').forEach((icon, i) => {
+            gsap.from(icon, {
+                opacity: 0,
+                scale: 0.5,
+                rotation: 180,
+                duration: 0.8,
+                delay: i * 0.1,
+                ease: 'back.out(1.7)',
+                scrollTrigger: {
+                    trigger: icon,
+                    start: 'top 90%',
+                    toggleActions: 'play none none reset'
+                }
+            });
+        });
+    </script>
+</body>
+</html>
